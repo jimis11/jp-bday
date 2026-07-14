@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JP's Bday — Padel & Tacos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Righteous&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --royal:#190F6E;
+    --royal-2:#241a86;
+    --steel:#A5C8DC;
+    --white:#F5FAFF;
+    --lima:#AFEB00;
+    --lima-soft:#d7f77a;
+    --naranja:#FF7A3D;
+    --celeste:#8FDCFF;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html,body{
+    background: var(--royal);
+    color: var(--white);
+    font-family:'Poppins', sans-serif;
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  .court-bg{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    display:flex; align-items:center; justify-content:center;
+    background: radial-gradient(120% 100% at 50% 0%, var(--royal-2) 0%, var(--royal) 60%, #120a52 100%);
+  }
+  .court-bg svg{ width:min(180vw,1500px); height:auto; opacity:.5; }
+  .ball{
+    position:fixed; z-index:1; opacity:.6;
+    animation: float 7s ease-in-out infinite;
+    filter: drop-shadow(0 6px 10px rgba(0,0,0,.25));
+  }
+  .ball.b1{ width:60px; height:60px; top:10%; left:6%; animation-delay:0s; }
+  .ball.b2{ width:40px; height:40px; top:76%; left:90%; animation-delay:1.5s; }
+  .ball.b3{ width:30px; height:30px; top:44%; left:3%; animation-delay:.7s; }
+  .ball.b4{ width:34px; height:34px; top:6%; left:82%; animation-delay:2.1s; }
+  .ball.b5{ width:22px; height:22px; top:58%; left:94%; animation-delay:1.1s; }
+  .ball.b6{ width:26px; height:26px; top:88%; left:14%; animation-delay:2.6s; }
+  @keyframes float{
+    0%,100%{ transform: translateY(0) rotate(0deg); }
+    50%{ transform: translateY(-18px) rotate(20deg); }
+  }
+  .wrap{ position:relative; z-index:2; max-width:760px; margin:0 auto; padding:52px 22px 70px; }
+  header{ text-align:center; margin-bottom:32px; }
+  .title-block{ position:relative; display:inline-block; opacity:0; animation: apparecer .7s ease forwards .15s; }
+  h1{
+    font-family:'Righteous', cursive; font-weight:400; line-height:.92;
+    font-size: clamp(64px, 17vw, 140px); color: var(--white);
+    text-shadow: 4px 4px 0 rgba(0,0,0,.2);
+  }
+  h1 .accent{ color: var(--lima); display:block; }
+  .badge-sweet{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'Righteous', cursive; font-size: clamp(20px,5.5vw,36px); color: var(--royal);
+    background: var(--celeste); border-radius:12px; padding:8px 20px;
+    transform: rotate(4deg); margin-top:14px;
+    box-shadow: 4px 4px 0 rgba(0,0,0,.22);
+  }
+  .subt{
+    margin-top:20px; color: var(--steel); font-size: clamp(17px,4.2vw,23px); max-width:480px;
+    font-weight:600;
+    margin-left:auto; margin-right:auto;
+    opacity:0; animation: apparecer .7s ease forwards .4s;
+  }
+  @keyframes apparecer{ from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);} }
+  .countdown{
+    display:flex; justify-content:center; gap:8px; margin:24px 0 6px;
+    flex-wrap:wrap;
+  }
+  .cd-box{
+    background: rgba(245,250,255,.08); border:1.5px solid rgba(165,200,220,.35);
+    border-radius:10px; padding:7px 10px; min-width:48px; text-align:center;
+  }
+  .cd-box .num{ font-family:'Poppins',sans-serif; font-weight:800; font-size:16px; color: var(--lima); }
+  .cd-box .lbl{ font-size:8px; letter-spacing:.06em; text-transform:uppercase; color: var(--steel); margin-top:1px; font-weight:600; }
+  .card{
+    background: rgba(245,250,255,.06);
+    border:2px solid rgba(165,200,220,.25);
+    backdrop-filter: blur(6px);
+    border-radius:28px;
+    padding:30px 26px;
+    margin-top:24px;
+    box-shadow: 0 14px 30px -14px rgba(0,0,0,.5);
+  }
+  .card h2{
+    font-family:'Righteous', cursive; font-size: clamp(22px,5.6vw,30px); font-weight:400;
+    display:flex; align-items:center; gap:12px; margin-bottom:20px; color: var(--lima-soft);
+  }
+  .card h2 .ico{ font-size: clamp(26px,6vw,36px); }
+  .detail-grid{ display:grid; gap:20px; }
+  .detail-row{ display:flex; gap:16px; align-items:flex-start; }
+  .detail-row .ico{ font-size: clamp(26px,6vw,34px); line-height:1; margin-top:1px; }
+  .detail-row .txt strong{ display:block; font-size: clamp(18px,4.4vw,23px); font-weight:800; }
+  .detail-row .txt span{ display:block; color: var(--steel); font-size: clamp(14.5px,3.4vw,18px); margin-top:4px; line-height:1.5; font-weight:600; }
+  .plan-text{
+    font-size: clamp(16px,3.8vw,19.5px); color: var(--white); line-height:1.6; font-weight:600;
+  }
+  .cancha-box{
+    display:flex; gap:14px; align-items:center;
+    background: linear-gradient(135deg, rgba(175,235,0,.15), rgba(175,235,0,.03));
+    border:2px dashed rgba(175,235,0,.5); border-radius:18px; padding:18px;
+    font-size: clamp(15px,3.6vw,18px); color: var(--white); line-height:1.55; font-weight:600;
+    margin-top:18px;
+  }
+  .cancha-box .ico{ font-size: clamp(28px,6vw,36px); }
+  .cancha-box b{ color: var(--lima); }
+  .rsvp-note{
+    font-size: clamp(14px,3.4vw,16.5px); color: var(--steel); font-weight:600;
+    background: rgba(245,250,255,.06); border:1.5px dashed rgba(165,200,220,.4);
+    border-radius:14px; padding:12px 16px; margin-top:16px; line-height:1.5; text-align:left;
+  }
+  .rsvp-note b{ color: var(--lima-soft); }
+  .rsvp-section{ text-align:center; margin-top:38px; }
+  .rsvp-section h2{ font-family:'Righteous',cursive; font-size: clamp(30px,7.6vw,48px); margin-bottom:8px; color: var(--white); }
+  .rsvp-section p{ color: var(--steel); font-size: clamp(15px,3.8vw,19px); margin-bottom:22px; font-weight:600; }
+  .rsvp-btn{
+    display:inline-flex; align-items:center; gap:12px;
+    background: var(--lima); color: var(--royal); font-family:'Righteous',cursive;
+    font-size: clamp(20px,5vw,28px); padding:20px 44px; border-radius:999px;
+    text-decoration:none; box-shadow: 0 12px 26px -8px rgba(175,235,0,.55);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .rsvp-btn:hover{ transform: translateY(-2px) scale(1.03) rotate(-1deg); box-shadow: 0 16px 30px -8px rgba(175,235,0,.7); }
+  .deadline{ margin-top:18px; font-size: clamp(13px,3.2vw,16px); color: var(--steel); font-weight:600; }
+  .deadline b{ color: var(--lima-soft); }
+  footer{ text-align:center; margin-top:48px; color: var(--steel); font-size: clamp(13px,3vw,15.5px); line-height:1.6; font-weight:600; }
+  footer .tag{ font-family:'Righteous',cursive; color: var(--lima); font-size: clamp(15px,3.6vw,18px); }
+</style>
+</head>
+<body>
+<div class="court-bg">
+  <svg viewBox="0 0 400 700" xmlns="http://www.w3.org/2000/svg">
+    <rect x="10" y="10" width="380" height="680" rx="6" fill="none" stroke="#A5C8DC" stroke-width="4"/>
+    <line x1="10" y1="350" x2="390" y2="350" stroke="#A5C8DC" stroke-width="4"/>
+    <line x1="10" y1="205" x2="390" y2="205" stroke="#A5C8DC" stroke-width="3"/>
+    <line x1="10" y1="495" x2="390" y2="495" stroke="#A5C8DC" stroke-width="3"/>
+    <line x1="200" y1="10" x2="200" y2="205" stroke="#A5C8DC" stroke-width="3"/>
+    <line x1="200" y1="495" x2="200" y2="690" stroke="#A5C8DC" stroke-width="3"/>
+    <rect x="0" y="345" width="30" height="10" fill="#A5C8DC"/>
+    <rect x="370" y="345" width="30" height="10" fill="#A5C8DC"/>
+    <circle cx="90" cy="600" r="9" fill="#AFEB00"/>
+  </svg>
+</div>
+<svg class="ball b1" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <defs><radialGradient id="bg1" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#e4f28f"/><stop offset="55%" stop-color="#c3dd3f"/><stop offset="100%" stop-color="#8fa61f"/></radialGradient></defs>
+  <circle cx="50" cy="50" r="47" fill="url(#bg1)"/>
+  <path d="M16,22 C34,8 34,92 16,78" fill="none" stroke="#F5FAFF" stroke-width="5" stroke-linecap="round"/>
+  <path d="M84,22 C66,8 66,92 84,78" fill="none" stroke="#F5FAFF" stroke-width="5" stroke-linecap="round"/>
+</svg>
+<svg class="ball b2" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <defs><radialGradient id="bg2" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#e4f28f"/><stop offset="55%" stop-color="#c3dd3f"/><stop offset="100%" stop-color="#8fa61f"/></radialGradient></defs>
+  <circle cx="50" cy="50" r="47" fill="url(#bg2)"/>
+  <path d="M16,22 C34,8 34,92 16,78" fill="none" stroke="#F5FAFF" stroke-width="5" stroke-linecap="round"/>
+  <path d="M84,22 C66,8 66,92 84,78" fill="none" stroke="#F5FAFF" stroke-width="5" stroke-linecap="round"/>
+</svg>
+<svg class="ball b3" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <defs><radialGradient id="bg3" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#e4f28f"/><stop offset="55%" stop-color="#c3dd3f"/><stop offset="100%" stop-color="#8fa61f"/></radialGradient></defs>
+  <circle cx="50" cy="50" r="47" fill="url(#bg3)"/>
+  <path d="M16,22 C34,8 34,92 16,78" fill="none" stroke="#F5FAFF" stroke-width="5" stroke-linecap="round"/>
+  <path d="M84,22 C66,8 66,92 84,78" fill="none" stroke="#F5FAFF" stroke-width="5" stroke-linecap="round"/>
+</svg>
+<svg class="ball b4" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <defs><radialGradient id="bg4" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#e4f28f"/><stop offset="55%" stop-color="#c3dd3f"/><stop offset="100%" stop-color="#8fa61f"/></radialGradient></defs>
+  <circle cx="50" cy="50" r="47" fill="url(#bg4)"/>
+  <path d="M16,22 C34,8 34,92 16,78" fill="none" stroke="#F5FAFF" stroke-width="5" stroke-linecap="round"/>
+  <path d="M84,22 C66,8 66,92 84,78" fill="none" stroke="#F5FAFF" stroke-width="5" stroke-linecap="round"/>
+</svg>
+<svg class="ball b5" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <defs><radialGradient id="bg5" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#e4f28f"/><stop offset="55%" stop-color="#c3dd3f"/><stop offset="100%" stop-color="#8fa61f"/></radialGradient></defs>
+  <circle cx="50" cy="50" r="47" fill="url(#bg5)"/>
+  <path d="M16,22 C34,8 34,92 16,78" fill="none" stroke="#F5FAFF" stroke-width="5" stroke-linecap="round"/>
+  <path d="M84,22 C66,8 66,92 84,78" fill="none" stroke="#F5FAFF" stroke-width="5" stroke-linecap="round"/>
+</svg>
+<svg class="ball b6" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <defs><radialGradient id="bg6" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#e4f28f"/><stop offset="55%" stop-color="#c3dd3f"/><stop offset="100%" stop-color="#8fa61f"/></radialGradient></defs>
+  <circle cx="50" cy="50" r="47" fill="url(#bg6)"/>
+  <path d="M16,22 C34,8 34,92 16,78" fill="none" stroke="#F5FAFF" stroke-width="5" stroke-linecap="round"/>
+  <path d="M84,22 C66,8 66,92 84,78" fill="none" stroke="#F5FAFF" stroke-width="5" stroke-linecap="round"/>
+</svg>
+<div class="wrap">
+  <header>
+    <div class="title-block">
+      <h1>JP's<span class="accent">BDAY</span></h1>
+      <div class="badge-sweet">✨ Sweet 26 ✨</div>
+    </div>
+    <p class="subt">Nos vemos para jugar. Nos quedamos para celebrar. 🌮</p>
+  </header>
+  <div class="countdown" id="countdown">
+    <div class="cd-box"><div class="num" id="cd-days">--</div><div class="lbl">días</div></div>
+    <div class="cd-box"><div class="num" id="cd-hours">--</div><div class="lbl">hrs</div></div>
+    <div class="cd-box"><div class="num" id="cd-mins">--</div><div class="lbl">min</div></div>
+    <div class="cd-box"><div class="num" id="cd-secs">--</div><div class="lbl">seg</div></div>
+  </div>
+  <div class="card">
+    <h2><span class="ico">📋</span> El Plan</h2>
+    <div class="detail-grid">
+      <div class="detail-row">
+        <span class="ico">📅</span>
+        <div class="txt"><strong>Sábado 25</strong><span>De 4pm a 11pm</span></div>
+      </div>
+      <div class="detail-row">
+        <span class="ico">📍</span>
+        <div class="txt"><strong>Padel Arena z9</strong><span>Ya saben donde está</span></div>
+      </div>
+      <div class="detail-row">
+        <span class="ico">🌮</span>
+        <div class="txt"><strong>Tacos</strong><span>A las 7pm tendremos taquitos del conejo</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <h2><span class="ico">🎾</span> ¿vas a jugar?</h2>
+    <p class="plan-text">Tendremos 4 canchas y un buen número de jugadores para armar un torneo tipo Americano.</p>
+    <div class="cancha-box">
+      <span class="ico">💸</span>
+      <div>Ojo 👀 el aporte de la cancha (<b>Q100 por persona</b>) se hará de forma normal en <b>PBP</b> o en recepción de Arena.</div>
+    </div>
+  </div>
+  <div class="rsvp-section">
+    <h2>¿Vienes o no vienes? 🙋</h2>
+    <p>Dime qué onda pa' armar los equipos y no quedarnos cortos de tacos</p>
+    <a href="https://docs.google.com/forms/d/1txleqf1k-i4IdOz30Gf0hBe2y0ZnCe62SCfGogi3pV0/viewform" id="rsvpLink" class="rsvp-btn" target="_blank" rel="noopener">
+      Confirma tu asistencia →
+    </a>
+    <p class="deadline">Antes del <b>sábado 18</b> para no dejarte sin tacos 🌮</p>
+    <div class="rsvp-note">
+      📝 En el formulario pon <b>tu nombre completo</b> y avísanos si vienes <b>con acompañantes</b> (y cuántos / sus nombres).
+    </div>
+  </div>
+  <footer>
+    ¡Esperamos que no faltes! 💚
+  </footer>
+</div>
+<script>
+  // Countdown al sábado 25 a las 4:00pm — ajusta el mes/año si hace falta
+  const eventDate = new Date("2026-07-25T16:00:00");
+  function updateCountdown(){
+    const now = new Date();
+    let diff = eventDate - now;
+    if(diff < 0) diff = 0;
+    const d = Math.floor(diff / (1000*60*60*24));
+    const h = Math.floor((diff / (1000*60*60)) % 24);
+    const m = Math.floor((diff / (1000*60)) % 60);
+    const s = Math.floor((diff / 1000) % 60);
+    document.getElementById('cd-days').textContent = d;
+    document.getElementById('cd-hours').textContent = h;
+    document.getElementById('cd-mins').textContent = m;
+    document.getElementById('cd-secs').textContent = s;
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+</script>
+</body>
+</html>
